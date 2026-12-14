@@ -26,8 +26,11 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir extracted
-          unzip -q KamaPulya_Ejji_Android_Project_v5.zip -d extracted
+          ZIP=$(find . -maxdepth 1 -type f -iname 'KamaPulya_Ejji_Android_Project_v5*.zip' | head -n 1)
+          test -n "$ZIP"
+          unzip -q "$ZIP" -d extracted
           PROJECT=$(find extracted \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1 | xargs dirname)
+          test -n "$PROJECT"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
